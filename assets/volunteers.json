@@ -1,0 +1,330 @@
+{
+  "source": "https://docs.qq.com/sheet/DSGZmUU1rSnN2SkJo?tab=BB08J2",
+  "source_title": "鹅同学志愿者与嘉宾名片链接",
+  "appid": "wx07549f868f8b0342",
+  "nickname": "照面丨关系网络",
+  "updated": "2026-11-27",
+  "roles": [
+    "统筹",
+    "主持人",
+    "海报设计",
+    "直播课代表",
+    "文字编辑",
+    "音频剪辑",
+    "直播群组建运营",
+    "社区合作"
+  ],
+  "people": [
+    {
+      "wechat": "阿川",
+      "type": "志愿者",
+      "card": "阿川",
+      "applink": "#小程序://照面/8Kc50RcTzMsQQ4r",
+      "issues": [
+        "39",
+        "41"
+      ],
+      "aliases": [
+        "Chuan"
+      ]
+    },
+    {
+      "wechat": "ZoeyJiing",
+      "type": "志愿者",
+      "card": "zoey",
+      "applink": "#小程序://照面/NqWUwPlwRhEYffJ",
+      "issues": [
+        "39"
+      ],
+      "aliases": [
+        "Zoey"
+      ]
+    },
+    {
+      "wechat": "饭粒",
+      "type": "志愿者",
+      "card": "饭粒",
+      "applink": "#小程序://照面/BzNzhmg2EQ33WHq",
+      "issues": [
+        "39",
+        "41"
+      ]
+    },
+    {
+      "wechat": "三纹鱼",
+      "type": "志愿者",
+      "card": "三纹鱼",
+      "applink": "#小程序://照面/mIHphdtlxOgcKxm",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "大斑马",
+      "type": "志愿者",
+      "card": "大斑马",
+      "applink": "#小程序://照面/Vn1NlEWsbjl664C",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "Dani.Y",
+      "type": "志愿者",
+      "card": "Dani",
+      "applink": "#小程序://照面/iJXnHBL7qNqQZLH",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "曾歆勋Mark@良配科技",
+      "type": "嘉宾",
+      "card": "曾歆勋Mark",
+      "applink": "#小程序://照面/h7dYf2xlgprlRFb",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "木又",
+      "type": "志愿者",
+      "card": "木又",
+      "applink": "#小程序://照面/vgDm5umPNrBhWQi",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "Vincent@Foochow",
+      "type": "志愿者",
+      "card": "Vincent",
+      "applink": "#小程序://照面/msSBfbdqXKMVOYh",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "Abby",
+      "type": "志愿者",
+      "card": "Abby",
+      "applink": "#小程序://照面/cjKUmaBGECVQggC",
+      "issues": [
+        "39",
+        "40"
+      ]
+    },
+    {
+      "wechat": "肉熊",
+      "type": "志愿者",
+      "card": "肉熊",
+      "applink": "#小程序://照面/w7QzT4tugdVx4BJ",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "carrydwang",
+      "type": "志愿者",
+      "card": "carry",
+      "applink": "#小程序://照面/ZWwn6Y7GODzGc9J",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "兔子",
+      "type": "志愿者",
+      "card": "兔子",
+      "applink": "#小程序://照面/kZ2YttVTTjXMVok",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "StevinZ",
+      "type": "志愿者",
+      "card": "StevinZ",
+      "applink": "#小程序://照面/jGptCCqjbDoFRtG",
+      "issues": [
+        "39"
+      ],
+      "aliases": [
+        "Stevin"
+      ]
+    },
+    {
+      "wechat": "老刘ruby",
+      "type": "志愿者",
+      "card": "ruby",
+      "applink": "#小程序://照面/JBCZ51A3ttPOWMh",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "唐彭壮",
+      "type": "志愿者",
+      "card": "唐彭壮",
+      "applink": "#小程序://照面/yRFFvALkMysukri",
+      "issues": [
+        "39",
+        "41"
+      ]
+    },
+    {
+      "wechat": "yellow",
+      "type": "志愿者",
+      "card": "yellow",
+      "applink": "#小程序://照面/uzX1sIcMCwKMJ7D",
+      "issues": [
+        "39"
+      ]
+    },
+    {
+      "wechat": "跳水海岛",
+      "type": "志愿者",
+      "card": "海岛",
+      "applink": "#小程序://照面/Tnx8SxOnUIOd59c",
+      "issues": [
+        "40",
+        "41"
+      ]
+    },
+    {
+      "wechat": "高千金",
+      "type": "志愿者",
+      "card": "高千金",
+      "applink": "#小程序://照面/Yri8OGH0tuwB7Df",
+      "issues": [
+        "40"
+      ]
+    },
+    {
+      "wechat": "小宁",
+      "type": "志愿者",
+      "card": "小宁",
+      "applink": "#小程序://照面/gvmessbOWxUqLGv",
+      "issues": [
+        "40",
+        "41"
+      ]
+    },
+    {
+      "wechat": "彤彤",
+      "type": "志愿者",
+      "card": "彤彤",
+      "applink": "#小程序://照面/G8qTuu2S4ijdvzF",
+      "issues": [
+        "40"
+      ]
+    },
+    {
+      "wechat": "Camilla",
+      "type": "志愿者",
+      "card": "Camilla Lee",
+      "applink": "#小程序://照面/3VwTA2oqeGNiS2k",
+      "issues": [],
+      "aliases": [
+        "Camilla Lee"
+      ]
+    },
+    {
+      "wechat": "白白白白白",
+      "type": "志愿者",
+      "card": "白白白白白",
+      "applink": "#小程序://照面/RB9mgAQ7NeovDJD",
+      "issues": []
+    },
+    {
+      "wechat": "Y.Boy",
+      "type": "志愿者",
+      "card": "Y.Boy",
+      "applink": "#小程序://照面/pGcgCjfkNfO9jOk",
+      "issues": []
+    },
+    {
+      "wechat": "草草Miya",
+      "type": "志愿者",
+      "card": "草草Miya",
+      "applink": "#小程序://照面/q0bCef9e2IilKOE",
+      "issues": [
+        "41"
+      ]
+    },
+    {
+      "wechat": "VANT WONG",
+      "type": "志愿者",
+      "card": "anges",
+      "applink": "#小程序://照面/66Dfo4864HUDPXB",
+      "issues": [
+        "41"
+      ],
+      "aliases": [
+        "anges"
+      ]
+    },
+    {
+      "wechat": "我爱抱米花",
+      "type": "志愿者",
+      "card": "我爱抱米花",
+      "applink": "#小程序://照面/DB2D5ycT3yUJzen",
+      "issues": [
+        "41"
+      ]
+    },
+    {
+      "wechat": "路°",
+      "type": "志愿者",
+      "card": "Lucky",
+      "applink": "#小程序://照面/hEwa4Zev2rLU87m",
+      "issues": [
+        "41"
+      ],
+      "aliases": [
+        "Lucky"
+      ]
+    },
+    {
+      "wechat": "hanaa",
+      "type": "志愿者",
+      "card": "lucky rabbit",
+      "applink": "#小程序://照面/rfzkzT3LSxzzoaD",
+      "issues": [
+        "40"
+      ],
+      "aliases": [
+        "lucky rabbit"
+      ]
+    },
+    {
+      "wechat": "迪迦",
+      "type": "志愿者",
+      "card": "迪迦",
+      "applink": "#小程序://照面/4rTVzz8SsadSKRH",
+      "issues": []
+    },
+    {
+      "wechat": "周阳 barton",
+      "type": "嘉宾",
+      "card": "周阳",
+      "applink": "#小程序://照面/uJz76BOUiOS7Dis",
+      "issues": [
+        "40"
+      ]
+    },
+    {
+      "wechat": "神秘果jed",
+      "type": "志愿者",
+      "card": "神秘果jed",
+      "applink": "#小程序://照面/yAWTawupJaszxjs",
+      "issues": [
+        "43"
+      ],
+      "aliases": [
+        "jed"
+      ],
+      "note": "补充自第 43 期排版，原表未收录"
+    }
+  ]
+}

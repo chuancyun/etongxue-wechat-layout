@@ -1,0 +1,4 @@
+interface:
+  display_name: "鹅同学公众号排版"
+  short_description: "把鹅同学 Talk 文档排版成可直接粘贴进微信公众号的预览，并检查错别字和志愿者名片链接"
+  default_prompt: "使用 $etongxue-wechat-layout 把这份文档排版成鹅同学 Talk 公众号预览。"

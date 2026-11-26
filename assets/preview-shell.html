@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预览：{{TITLE}}</title>
+<style>
+body{margin:0;background:#EDEDED;}
+.bar{position:sticky;top:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:center;
+  padding:10px;background:#fff;border-bottom:1px solid #ddd;font:14px 'PingFang SC',sans-serif;color:#555;}
+.bar button{padding:7px 18px;border:0;border-radius:6px;background:#07C160;color:#fff;font-size:14px;cursor:pointer;}
+.bar .warn{color:#C0392B;font-size:13px;}
+.phone{width:400px;margin:20px auto 60px;padding:0 16px 40px;background:#fff;box-sizing:border-box;
+  box-shadow:0 1px 8px rgba(0,0,0,.08);overflow:hidden;}
+#article{width:100%;overflow-wrap:break-word;word-break:break-word;}
+#article img{max-width:100% !important;height:auto !important;box-sizing:border-box;}
+#article figure{max-width:100% !important;}
+#article a.weapp_text_link{color:#3156A3;text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:440px){.phone{width:100%;margin:0;padding:0 12px 40px;box-shadow:none;}}
+</style></head><body>
+<div class="bar"><button id="copy">复制全文</button><span id="msg">复制后到公众号编辑器里全选正文，再按 Cmd+V</span><span class="warn">{{WARNING}}</span></div>
+<div class="phone"><div id="article">{{ARTICLE}}</div></div>
+<script>
+var SRC = {{SRC_JSON}};
+document.getElementById('copy').onclick = function(){
+  var h = function(e){ e.clipboardData.setData('text/html', SRC);
+    e.clipboardData.setData('text/plain', document.getElementById('article').innerText); e.preventDefault(); };
+  document.addEventListener('copy', h);
+  var ok = document.execCommand('copy');
+  document.removeEventListener('copy', h);
+  document.getElementById('msg').textContent = ok ? '已复制，去公众号编辑器粘贴吧' : '复制失败，请手动全选文章后复制';
+};
+</script></body></html>

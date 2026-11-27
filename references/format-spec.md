@@ -184,4 +184,5 @@
 
 - 灰色页面背景、白色手机卡片、顶部复制栏
 - `#article img{max-width:100%!important;height:auto!important;}` 防止固定像素图片溢出
+- 小程序名片链接使用微信官方蓝色 `#3F6CB3`，不加下划线
 - 复制时写入 `text/html` 和 `text/plain`，只复制 `#article` 的 innerHTML

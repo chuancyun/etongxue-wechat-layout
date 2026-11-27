@@ -19,7 +19,7 @@
 ## 头图
 
 ```html
-<section style="margin:0 8px 26px;padding:0 0 20px;border-bottom:1px solid #E7E5E1;">
+<section style="margin:0 8px 26px;padding:0 0 20px;">
   <section style="text-align:center;" nodeleaf="">
     <img src="..." class="rich_pages wxw-img" data-ratio="0.6803" data-w="807"
       style="width:554px;height:377px;" data-aistatus="1">
@@ -29,6 +29,7 @@
 
 - 宽度 `554px`，高度 = `554 × ratio`，四舍五入到整数。
 - 不知道 ratio 时用 `style="width:554px;height:auto;"`。
+- 头图下方不加分割线，只用留白和下文隔开。
 - 不要加 `ProseMirror-separator`、`ProseMirror-trailingBreak` 或 `contenteditable`。
 
 ## 嘉宾简介
@@ -38,14 +39,14 @@
   <p style="margin:0 0 6px;color:#363A42;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:15px;line-height:1.7;">
     <strong><span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span></strong>
   </p>
-  <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:14px;line-height:1.75;">
+  <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:13px;line-height:1.75;">
     <span leaf="">嘉宾简介：……</span>
   </p>
 </section>
 ```
 
 - 卡片样式沿用问题卡片：浅色底 `#F2F4F8`、左侧 3px 竖线、右侧 6px 圆角、内边距 `13px 16px 14px`。
-- 色调保持嘉宾简介原有的灰色：竖线 `#C8CBD1`，首行 `#363A42` 加粗 15px，正文 `#686965` 14px；不要换成问题卡片的蓝色。
+- 色调保持嘉宾简介原有的灰色：竖线 `#C8CBD1`，首行 `#363A42` 加粗 15px，正文 `#686965` 13px；不要换成问题卡片的蓝色。
 
 ## 章节页（可选）
 

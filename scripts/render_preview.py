@@ -140,7 +140,7 @@ class Renderer:
         if not img:
             return ""
         return (
-            '<section style="margin:0 8px 26px;padding:0 0 20px;border-bottom:1px solid #E7E5E1;">'
+            '<section style="margin:0 8px 26px;padding:0 0 20px;">'
             '<section style="text-align:center;" nodeleaf="">'
             f"{img}"
             "</section>"
@@ -167,7 +167,7 @@ class Renderer:
         ]
         for paragraph in paragraphs:
             parts.append(
-                f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:14px;line-height:1.75;">'
+                f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:13px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
         parts.append("</section>")

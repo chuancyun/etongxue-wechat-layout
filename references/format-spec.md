@@ -37,7 +37,7 @@
 ```html
 <section style="margin:18px 8px 38px;padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">
   <p style="margin:0 0 6px;color:#363A42;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:15px;line-height:1.7;">
-    <strong><span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span></strong>
+    <strong><span leaf="">鹅同学 Talk 第 43 期：<a class="weapp_text_link js_weapp_entry" ...>郑元涵 Jonathan</a></span></strong>
   </p>
   <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:13px;line-height:1.75;">
     <span leaf="">嘉宾简介：……</span>

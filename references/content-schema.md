@@ -36,9 +36,9 @@
 ```json
 {
   "type": "intro",
-  "label": "本期采访嘉宾：Jonathan（郑元涵）｜鹅同学 Talk 第 43 期",
+  "label": "鹅同学 Talk 第 43 期：郑元涵 Jonathan",
   "link": {
-    "name": "Jonathan（郑元涵）",
+    "name": "郑元涵 Jonathan",
     "applink": "#小程序://照面/WLcbraqrWKkBtTk",
     "path": "pages/user/profile/detail/index?targetUid=..."
   },
@@ -50,6 +50,8 @@
   ]
 }
 ```
+
+默认标签格式为 `鹅同学 Talk 第 {期数} 期：{嘉宾姓名}`。姓名中的中英文按中文在前、英文在后排列，例如 `Jonathan（郑元涵）` 会输出为 `郑元涵 Jonathan`。
 
 `link` 可选；给了就会把 `label` 里的同名文本替换成小程序名片链接。`path` 可省略，只有 applink 也能用。嘉宾在 `assets/volunteers.json` 里时也可以省略，渲染器会自动匹配。
 

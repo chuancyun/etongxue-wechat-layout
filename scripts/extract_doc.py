@@ -34,6 +34,25 @@ ROLE_WORDS = (
     "编辑",
 )
 
+NON_NAME_HINTS = ("主持", "嘉宾", "老师", "导演", "主编", "编辑", "作者", "翻译", "记者")
+
+
+def format_guest_name(name):
+    name = (name or "").strip()
+    match = re.match(r"^([^（(]+)[（(]([^）)]+)[）)]$", name)
+    if not match:
+        return name
+    first, second = match.group(1).strip(), match.group(2).strip()
+    if not first or not second or any(hint in second for hint in NON_NAME_HINTS):
+        return name
+    first_cjk = bool(re.search(r"[\u4e00-\u9fff]", first))
+    second_cjk = bool(re.search(r"[\u4e00-\u9fff]", second))
+    if second_cjk and not first_cjk:
+        return f"{second} {first}"
+    if first_cjk and not second_cjk:
+        return f"{first} {second}"
+    return name
+
 SPEAKER_STOPWORDS = {
     "第一",
     "第二",
@@ -392,8 +411,15 @@ def build_model(path, assets_dir=None):
         elif text:
             intro_paragraphs.append(text)
     if label or intro_paragraphs:
+        if guest:
+            guest_name = format_guest_name(guest)
+            label = (
+                f"鹅同学 Talk 第 {issue} 期：{guest_name}"
+                if issue
+                else f"本期采访嘉宾：{guest_name}"
+            )
         if not label:
-            label = f"本期采访嘉宾：{guest}｜鹅同学 Talk 第 {issue} 期" if guest else "本期采访嘉宾"
+            label = "本期采访嘉宾"
         blocks.append({"type": "intro", "label": label, "paragraphs": intro_paragraphs})
 
     chapter_index = 0

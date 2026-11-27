@@ -34,18 +34,18 @@
 ## 嘉宾简介
 
 ```html
-<section style="margin:0 8px 38px;padding:18px 0 0;">
-  <p style="margin:0 0 10px;color:#6E7178;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:18px;line-height:1.55;font-weight:700;letter-spacing:1px;">
-    <span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span>
+<section style="margin:18px 8px 38px;padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">
+  <p style="margin:0 0 6px;color:#363A42;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:15px;line-height:1.7;">
+    <strong><span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span></strong>
   </p>
-  <p style="margin:8px 0 0;color:#8A8C91;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:14px;line-height:1.85;">
+  <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:14px;line-height:1.75;">
     <span leaf="">嘉宾简介：……</span>
   </p>
 </section>
 ```
 
-- 不使用引用框：无背景色、无左边框、无圆角。
-- 首行按标题排版（加粗、18px、字距 1px），整段用浅灰色，和引用文字保持同一灰度层级。
+- 卡片样式沿用问题卡片：浅色底 `#F2F4F8`、左侧 3px 竖线、右侧 6px 圆角、内边距 `13px 16px 14px`。
+- 色调保持嘉宾简介原有的灰色：竖线 `#C8CBD1`，首行 `#363A42` 加粗 15px，正文 `#686965` 14px；不要换成问题卡片的蓝色。
 
 ## 章节页（可选）
 

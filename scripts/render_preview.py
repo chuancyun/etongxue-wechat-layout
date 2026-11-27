@@ -161,13 +161,13 @@ class Renderer:
             label_html = self.inline(label)
         paragraphs = block.get("paragraphs") or []
         parts = [
-            '<section style="margin:0 8px 38px;padding:18px 0 0;">',
-            f'<p style="margin:0 0 10px;color:#6E7178;font-family:{SANS_FONT};font-size:18px;line-height:1.55;font-weight:700;letter-spacing:1px;">'
-            f'<span leaf="">{label_html}</span></p>',
+            '<section style="margin:18px 8px 38px;padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">',
+            f'<p style="margin:0 0 6px;color:#363A42;font-family:{SANS_FONT};font-size:15px;line-height:1.7;">'
+            f'<strong><span leaf="">{label_html}</span></strong></p>',
         ]
         for paragraph in paragraphs:
             parts.append(
-                f'<p style="margin:8px 0 0;color:#8A8C91;font-family:{SANS_FONT};font-size:14px;line-height:1.85;">'
+                f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:14px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
         parts.append("</section>")

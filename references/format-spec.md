@@ -34,15 +34,18 @@
 ## 嘉宾简介
 
 ```html
-<blockquote style="margin:0 8px 38px;padding:15px 17px;background:#F6F6F4;border:0;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">
-  <p style="margin:0 0 6px;color:#363A42;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:15px;line-height:1.7;">
-    <strong><span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span></strong>
+<section style="margin:0 8px 38px;padding:18px 0 0;">
+  <p style="margin:0 0 10px;color:#6E7178;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:18px;line-height:1.55;font-weight:700;letter-spacing:1px;">
+    <span leaf="">本期采访嘉宾：<a class="weapp_text_link js_weapp_entry" ...>Jonathan（郑元涵）</a>｜鹅同学 Talk 第 43 期</span>
   </p>
-  <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:14px;line-height:1.75;">
+  <p style="margin:8px 0 0;color:#8A8C91;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:14px;line-height:1.85;">
     <span leaf="">嘉宾简介：……</span>
   </p>
-</blockquote>
+</section>
 ```
+
+- 不使用引用框：无背景色、无左边框、无圆角。
+- 首行按标题排版（加粗、18px、字距 1px），整段用浅灰色，和引用文字保持同一灰度层级。
 
 ## 章节页（可选）
 

@@ -31,7 +31,7 @@
 
 ### intro
 
-嘉宾简介区块。`label` 是灰底引用块的第一行，`paragraphs` 是后面的简介段落。
+嘉宾简介区块。`label` 是嘉宾简介首行的标题文字，`paragraphs` 是后面的简介段落。
 
 ```json
 {

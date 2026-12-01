@@ -74,6 +74,12 @@ class Renderer:
         if not person:
             self.warnings.append(f"志愿者未匹配到名片：{name}")
             return html.escape(name)
+        return self.person_html(person, name, path)
+
+    def person_html(self, person, display=None, path=None):
+        name = (display or person.get("card") or "").strip()
+        if not name:
+            return ""
         appid = self.vol_data.get("appid", "wx07549f868f8b0342")
         nickname = self.vol_data.get("nickname", "照面丨关系网络")
         link = person.get("applink") or ""
@@ -81,15 +87,77 @@ class Renderer:
             self.warnings.append(f"名片链接为空：{name}")
             return html.escape(name)
         return (
-            f'<a class="weapp_text_link js_weapp_entry" style="" '
+            f'<a class="weapp_text_link js_weapp_entry" style="color:#576B95;text-decoration:none;" '
             f'data-miniprogram-type="text" '
             f'data-miniprogram-appid="{html.escape(appid, quote=True)}" '
-            f'data-miniprogram-path="{html.escape(path or "", quote=True)}" '
+            f'data-miniprogram-path="{html.escape(path or person.get("path") or "", quote=True)}" '
             f'data-miniprogram-nickname="{html.escape(nickname, quote=True)}" '
             f'data-miniprogram-servicetype="0" '
             f'data-miniprogram-applink="{html.escape(link, quote=True)}">'
             f"{html.escape(name)}</a>"
         )
+
+    def guest_candidates(self, guest, label):
+        candidates = []
+        tail = label.rsplit("：", 1)[-1].strip() if "：" in label else ""
+        if tail and len(tail) <= 40:
+            candidates.append(tail)
+        raw = re.split(r"[｜|]", (guest or "").strip())[0].strip()
+        if raw:
+            candidates.append(raw)
+            match = re.match(r"^([^（(]+)[（(]([^）)]+)[）)]$", raw)
+            if match:
+                first, second = match.group(1).strip(), match.group(2).strip()
+                candidates += [first, second]
+                first_cjk = bool(re.search(r"[\u4e00-\u9fff]", first))
+                second_cjk = bool(re.search(r"[\u4e00-\u9fff]", second))
+                if second_cjk and not first_cjk:
+                    candidates.append(f"{second} {first}")
+                elif first_cjk and not second_cjk:
+                    candidates.append(f"{first} {second}")
+        seen = set()
+        unique = []
+        for candidate in candidates:
+            candidate = candidate.strip()
+            if candidate and candidate not in seen:
+                seen.add(candidate)
+                unique.append(candidate)
+        return sorted(unique, key=len, reverse=True)
+
+    def intro_label(self, block):
+        label = block.get("label") or ""
+        spans = []
+        link = block.get("link") or {}
+        guest_person = None
+        guest_text = ""
+        if link.get("name") and link["name"] in label:
+            guest_text = link["name"]
+            guest_person = {
+                "card": guest_text,
+                "applink": link.get("applink") or "",
+                "path": link.get("path"),
+            }
+        else:
+            guest = block.get("guest") or self.model.get("guest")
+            for candidate in self.guest_candidates(guest, label):
+                person = self.vol_index.get(norm(candidate))
+                if person and candidate in label and candidate != "鹅同学":
+                    guest_text, guest_person = candidate, person
+                    break
+        if guest_person:
+            start = label.find(guest_text)
+            spans.append((start, start + len(guest_text), guest_person, guest_text))
+        if not spans:
+            return self.inline(label)
+        spans.sort(key=lambda item: item[0])
+        out = []
+        position = 0
+        for start, end, person, text in spans:
+            out.append(self.inline(label[position:start]))
+            out.append(self.person_html(person, text))
+            position = end
+        out.append(self.inline(label[position:]))
+        return "".join(out)
 
     def inline(self, text):
         text = str(text or "")
@@ -149,28 +217,40 @@ class Renderer:
 
     def intro(self, block):
         label = block.get("label") or ""
-        link = block.get("link") or {}
-        if link.get("name") and link["name"] in label:
-            before, after = label.split(link["name"], 1)
-            label_html = (
-                self.inline(before)
-                + self.volunteer(link["name"], link.get("applink"), link.get("path"))
-                + self.inline(after)
-            )
-        else:
-            label_html = self.inline(label)
+        editor = (block.get("editor") or self.model.get("editor") or self.model.get("author") or "").strip()
+        label_html = self.intro_label(block)
         paragraphs = block.get("paragraphs") or []
+        card_margin = "18px 8px 0" if editor else "18px 8px 38px"
         parts = [
-            '<section style="margin:18px 8px 38px;padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">',
+            f'<section style="margin:{card_margin};padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">',
             f'<p style="margin:0 0 6px;color:#363A42;font-family:{SANS_FONT};font-size:15px;line-height:1.7;">'
             f'<strong><span leaf="">{label_html}</span></strong></p>',
         ]
+        circle_linked = False
         for paragraph in paragraphs:
+            if not circle_linked and "鹅同学" in paragraph:
+                paragraph = paragraph.replace("鹅同学", "{{v:鹅同学}}", 1)
+                circle_linked = True
             parts.append(
                 f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:13px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
+        if self.vol_index.get(norm("鹅同学")) and not circle_linked:
+            self.warnings.append("导读正文没有「鹅同学」，无法设置圈子名片链接")
         parts.append("</section>")
+        if editor:
+            person = self.vol_index.get(norm(editor))
+            if person:
+                editor_html = "编辑：" + self.person_html(person, editor)
+            else:
+                self.warnings.append(f"编辑未匹配到名片：{editor}")
+                editor_html = "编辑：" + html.escape(editor)
+            parts.append(
+                f'<p style="margin:8px 10px 38px;text-align:right;color:#9A9CA1;font-family:{SANS_FONT};font-size:12px;line-height:1.6;letter-spacing:0.3px;">'
+                f'<span leaf="">{editor_html}</span></p>'
+            )
+        else:
+            self.warnings.append("导语缺少编辑姓名，请补充 editor 或 --editor")
         return "".join(parts)
 
     def chapter(self, block):
@@ -410,14 +490,19 @@ def main():
     parser.add_argument("--title", help="override preview title")
     parser.add_argument("--issue", help="override issue number")
     parser.add_argument("--author", help="override author")
+    parser.add_argument("--editor", help="override editor name")
     parser.add_argument("--json-out", help="also write the model JSON")
     args = parser.parse_args()
 
     model = load_model(args.input)
-    for key in ("title", "issue", "author"):
+    for key in ("title", "issue", "author", "editor"):
         value = getattr(args, key)
         if value:
             model[key] = value
+    if args.editor:
+        for block in Renderer(model).walk_blocks(model.get("blocks") or []):
+            if block.get("type") == "intro":
+                block["editor"] = args.editor
     if args.json_out:
         Path(args.json_out).write_text(
             json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8"

@@ -1,6 +1,14 @@
-# 志愿者与嘉宾名片链接
+# 志愿者、嘉宾与圈子名片链接
 
-来源：[鹅同学志愿者与嘉宾名片链接](https://docs.qq.com/sheet/DSGZmUU1rSnN2SkJo?tab=BB08J2)，读取日期 2026-11-27。机器可读版本以 `assets/volunteers.json` 为准。
+来源：[鹅同学志愿者与嘉宾名片链接](https://docs.qq.com/sheet/DSGZmUU1rSnN2SkJo?tab=BB08J2)，读取日期 2026-12-01。机器可读版本以 `assets/volunteers.json` 为准。
+
+## 圈子
+
+| 名片名 | 类型 | 名片链接 | 备注 |
+|---|---|---|---|
+| 鹅同学 | 圈子 | `#小程序://照面/PVQ0mwePsifLO9A` | 圈子名片，单独列出 |
+
+## 志愿者与嘉宾
 
 | 微信昵称 | 名片名 | 类型 | 名片链接 | 参加期数 |
 |---|---|---|---|---|
@@ -18,7 +26,7 @@
 | carrydwang | carry | 志愿者 | `#小程序://照面/ZWwn6Y7GODzGc9J` | 39 |
 | 兔子 | 兔子 | 志愿者 | `#小程序://照面/kZ2YttVTTjXMVok` | 39 |
 | StevinZ | StevinZ | 志愿者 | `#小程序://照面/jGptCCqjbDoFRtG` | 39 |
-| 老刘ruby | ruby | 志愿者 | `#小程序://照面/JBCZ51A3ttPOWMh` | 39 |
+| 老刘ruby | ruby | 志愿者 | `#小程序://照面/wX7zacyBsijsF8m` | 39 |
 | 唐彭壮 | 唐彭壮 | 志愿者 | `#小程序://照面/yRFFvALkMysukri` | 39 / 41 |
 | yellow | yellow | 志愿者 | `#小程序://照面/uzX1sIcMCwKMJ7D` | 39 |
 | 跳水海岛 | 海岛 | 志愿者 | `#小程序://照面/Tnx8SxOnUIOd59c` | 40 / 41 |
@@ -36,10 +44,12 @@
 | 迪迦 | 迪迦 | 志愿者 | `#小程序://照面/4rTVzz8SsadSKRH` | — |
 | 周阳 barton | 周阳 | 嘉宾 | `#小程序://照面/uJz76BOUiOS7Dis` | 40 |
 | 神秘果jed | 神秘果jed | 志愿者 | `#小程序://照面/yAWTawupJaszxjs` | 43（补充自第 43 期排版，原表未收录） |
+| 郑元涵 | 郑元涵 Jonathan | 嘉宾 | `#小程序://照面/YAQYucc7CCbKvJJ` | 43（补充自第 43 期排版，原表未收录） |
 
 ## 使用规则
 
 - 先按名片名匹配，再按微信昵称匹配；大小写和空格不敏感。
+- `type` 为 `圈子` 的名片单独列在「圈子」区，不混入志愿者名单。
 - 文章里写 `Ruby`、`Stevin`、`Zoey` 这类简称时，JSON 里的 `aliases` 负责兜底。
 - 查不到的名字不要套用同名的人；保留原名，并在交付时列出。
 - 名单新增或链接变更时，优先更新 `assets/volunteers.json`，再同步本表。

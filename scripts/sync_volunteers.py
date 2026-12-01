@@ -113,15 +113,34 @@ def merge(existing, fetched):
 
 
 def markdown(data):
+    people = data["people"]
+    circles = [person for person in people if person.get("type") == "圈子"]
+    members = [person for person in people if person.get("type") != "圈子"]
     lines = [
-        "# 志愿者与嘉宾名片链接",
+        "# 志愿者、嘉宾与圈子名片链接",
         "",
         f"来源：[{data.get('source_title', '腾讯文档')}]({data.get('source')})，读取日期 {data.get('updated')}。机器可读版本以 `assets/volunteers.json` 为准。",
+    ]
+    if circles:
+        lines += [
+            "",
+            "## 圈子",
+            "",
+            "| 名片名 | 类型 | 名片链接 | 备注 |",
+            "|---|---|---|---|",
+        ]
+        for person in circles:
+            lines.append(
+                f"| {person.get('card', '')} | {person.get('type', '')} | `{person.get('applink', '')}` | {person.get('note', '') or '—'} |"
+            )
+    lines += [
+        "",
+        "## 志愿者与嘉宾",
         "",
         "| 微信昵称 | 名片名 | 类型 | 名片链接 | 参加期数 |",
         "|---|---|---|---|---|",
     ]
-    for person in data["people"]:
+    for person in members:
         issues = " / ".join(person.get("issues") or []) or "—"
         if person.get("note"):
             issues = f"{issues}（{person['note']}）"
@@ -133,6 +152,7 @@ def markdown(data):
         "## 使用规则",
         "",
         "- 先按名片名匹配，再按微信昵称匹配；大小写和空格不敏感。",
+        "- `type` 为 `圈子` 的名片单独列在「圈子」区，不混入志愿者名单。",
         "- 文章里写 `Ruby`、`Stevin`、`Zoey` 这类简称时，JSON 里的 `aliases` 负责兜底。",
         "- 查不到的名字不要套用同名的人；保留原名，并在交付时列出。",
         "- 名单新增或链接变更时，优先更新 `assets/volunteers.json`，再同步本表。",

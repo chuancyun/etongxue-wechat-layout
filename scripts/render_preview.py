@@ -74,6 +74,12 @@ class Renderer:
         if not person:
             self.warnings.append(f"志愿者未匹配到名片：{name}")
             return html.escape(name)
+        return self.person_html(person, name, path)
+
+    def person_html(self, person, display=None, path=None):
+        name = (display or person.get("card") or "").strip()
+        if not name:
+            return ""
         appid = self.vol_data.get("appid", "wx07549f868f8b0342")
         nickname = self.vol_data.get("nickname", "照面丨关系网络")
         link = person.get("applink") or ""
@@ -84,12 +90,80 @@ class Renderer:
             f'<a class="weapp_text_link js_weapp_entry" style="" '
             f'data-miniprogram-type="text" '
             f'data-miniprogram-appid="{html.escape(appid, quote=True)}" '
-            f'data-miniprogram-path="{html.escape(path or "", quote=True)}" '
+            f'data-miniprogram-path="{html.escape(path or person.get("path") or "", quote=True)}" '
             f'data-miniprogram-nickname="{html.escape(nickname, quote=True)}" '
             f'data-miniprogram-servicetype="0" '
             f'data-miniprogram-applink="{html.escape(link, quote=True)}">'
             f"{html.escape(name)}</a>"
         )
+
+    def guest_candidates(self, guest, label):
+        candidates = []
+        tail = label.rsplit("：", 1)[-1].strip() if "：" in label else ""
+        if tail and len(tail) <= 40:
+            candidates.append(tail)
+        raw = re.split(r"[｜|]", (guest or "").strip())[0].strip()
+        if raw:
+            candidates.append(raw)
+            match = re.match(r"^([^（(]+)[（(]([^）)]+)[）)]$", raw)
+            if match:
+                first, second = match.group(1).strip(), match.group(2).strip()
+                candidates += [first, second]
+                first_cjk = bool(re.search(r"[\u4e00-\u9fff]", first))
+                second_cjk = bool(re.search(r"[\u4e00-\u9fff]", second))
+                if second_cjk and not first_cjk:
+                    candidates.append(f"{second} {first}")
+                elif first_cjk and not second_cjk:
+                    candidates.append(f"{first} {second}")
+        seen = set()
+        unique = []
+        for candidate in candidates:
+            candidate = candidate.strip()
+            if candidate and candidate not in seen:
+                seen.add(candidate)
+                unique.append(candidate)
+        return sorted(unique, key=len, reverse=True)
+
+    def intro_label(self, block):
+        label = block.get("label") or ""
+        spans = []
+        link = block.get("link") or {}
+        guest_person = None
+        guest_text = ""
+        if link.get("name") and link["name"] in label:
+            guest_text = link["name"]
+            guest_person = {
+                "card": guest_text,
+                "applink": link.get("applink") or "",
+                "path": link.get("path"),
+            }
+        else:
+            guest = block.get("guest") or self.model.get("guest")
+            for candidate in self.guest_candidates(guest, label):
+                person = self.vol_index.get(norm(candidate))
+                if person and candidate in label and candidate != "鹅同学":
+                    guest_text, guest_person = candidate, person
+                    break
+        if guest_person:
+            start = label.find(guest_text)
+            spans.append((start, start + len(guest_text), guest_person, guest_text))
+        circle = self.vol_index.get(norm("鹅同学"))
+        if circle:
+            start = label.find("鹅同学")
+            overlaps = any(s < start + 3 and start < e for s, e, *_ in spans)
+            if start >= 0 and not overlaps:
+                spans.append((start, start + 3, circle, "鹅同学"))
+        if not spans:
+            return self.inline(label)
+        spans.sort(key=lambda item: item[0])
+        out = []
+        position = 0
+        for start, end, person, text in spans:
+            out.append(self.inline(label[position:start]))
+            out.append(self.person_html(person, text))
+            position = end
+        out.append(self.inline(label[position:]))
+        return "".join(out)
 
     def inline(self, text):
         text = str(text or "")
@@ -149,17 +223,8 @@ class Renderer:
 
     def intro(self, block):
         label = block.get("label") or ""
-        link = block.get("link") or {}
         editor = (block.get("editor") or self.model.get("editor") or self.model.get("author") or "").strip()
-        if link.get("name") and link["name"] in label:
-            before, after = label.split(link["name"], 1)
-            label_html = (
-                self.inline(before)
-                + self.volunteer(link["name"], link.get("applink"), link.get("path"))
-                + self.inline(after)
-            )
-        else:
-            label_html = self.inline(label)
+        label_html = self.intro_label(block)
         paragraphs = block.get("paragraphs") or []
         card_margin = "18px 8px 0" if editor else "18px 8px 38px"
         parts = [

@@ -3,7 +3,7 @@
   "source_title": "鹅同学志愿者与嘉宾名片链接",
   "appid": "wx07549f868f8b0342",
   "nickname": "照面丨关系网络",
-  "updated": "2026-11-27",
+  "updated": "2026-12-01",
   "roles": [
     "统筹",
     "主持人",
@@ -325,6 +325,33 @@
         "jed"
       ],
       "note": "补充自第 43 期排版，原表未收录"
+    },
+    {
+      "wechat": "郑元涵",
+      "type": "嘉宾",
+      "card": "郑元涵 Jonathan",
+      "applink": "#小程序://照面/YAQYucc7CCbKvJJ",
+      "issues": [
+        "43"
+      ],
+      "aliases": [
+        "郑元涵",
+        "Jonathan",
+        "Jonathan（郑元涵）"
+      ],
+      "note": "补充自第 43 期排版，原表未收录"
+    },
+    {
+      "wechat": "鹅同学",
+      "type": "圈子",
+      "card": "鹅同学",
+      "applink": "#小程序://照面/PVQ0mwePsifLO9A",
+      "issues": [],
+      "aliases": [
+        "鹅同学 Talk",
+        "鹅同学Talk"
+      ],
+      "note": "圈子名片，单独列出"
     }
   ]
 }

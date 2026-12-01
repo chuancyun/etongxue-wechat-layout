@@ -433,7 +433,14 @@ def build_model(path, assets_dir=None):
             )
         if not label:
             label = "本期采访嘉宾"
-        blocks.append({"type": "intro", "label": label, "paragraphs": intro_paragraphs})
+        blocks.append(
+            {
+                "type": "intro",
+                "label": label,
+                "guest": guest_name if guest else "",
+                "paragraphs": intro_paragraphs,
+            }
+        )
 
     chapter_index = 0
     body_tail = paragraphs[end:]

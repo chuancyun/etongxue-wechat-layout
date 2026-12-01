@@ -47,14 +47,14 @@
   </p>
 </section>
 <p style="margin:8px 10px 38px;text-align:right;color:#9A9CA1;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:12px;line-height:1.6;letter-spacing:0.3px;">
-  <span leaf="">编辑：Ruby</span>
+  <span leaf="">编辑：<a class="weapp_text_link js_weapp_entry" style="color:#576B95;text-decoration:none;" ...>Ruby</a></span>
 </p>
 ```
 
 - 卡片样式沿用问题卡片：浅色底 `#F2F4F8`、左侧 3px 竖线、右侧 6px 圆角、内边距 `13px 16px 14px`。
 - 色调保持嘉宾简介原有的灰色：竖线 `#C8CBD1`，首行 `#363A42` 加粗 15px，正文 `#686965` 13px；不要换成问题卡片的蓝色。
 - 首行标题只把嘉宾姓名（如 `郑元涵 Jonathan`）链接到嘉宾名片；圈子链接放在正文第一个「鹅同学」三个字上，不在标题里链。两者都使用 `assets/volunteers.json` 的 `weapp_text_link` 结构，不是普通外链。
-- 导语署名放在灰底卡片**外面**、卡片下方，右对齐、12px、`#9A9CA1`，写法为 `编辑：姓名`，不参与名录名片链接。有署名时卡片改为 `margin:18px 8px 0`，署名用 `margin:8px 10px 38px` 收尾。姓名取 intro 的 `editor`，其次取模型的 `editor` / `author`；没有姓名时不要留空占位，提醒用户补充。
+- 导语署名放在灰底卡片**外面**、卡片下方，右对齐、12px、`#9A9CA1`，写法为 `编辑：姓名`；姓名必须按名录匹配成 `weapp_text_link` 名片链接，颜色同为 `#576B95`。有署名时卡片改为 `margin:18px 8px 0`，署名用 `margin:8px 10px 38px` 收尾。姓名取 intro 的 `editor`，其次取模型的 `editor` / `author`；没有姓名时不要留空占位，提醒用户补充；匹配不到名片时保留纯文本并提示。
 
 ## 章节页（可选）
 

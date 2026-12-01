@@ -26,7 +26,7 @@
 | carrydwang | carry | 志愿者 | `#小程序://照面/ZWwn6Y7GODzGc9J` | 39 |
 | 兔子 | 兔子 | 志愿者 | `#小程序://照面/kZ2YttVTTjXMVok` | 39 |
 | StevinZ | StevinZ | 志愿者 | `#小程序://照面/jGptCCqjbDoFRtG` | 39 |
-| 老刘ruby | ruby | 志愿者 | `#小程序://照面/JBCZ51A3ttPOWMh` | 39 |
+| 老刘ruby | ruby | 志愿者 | `#小程序://照面/wX7zacyBsijsF8m` | 39 |
 | 唐彭壮 | 唐彭壮 | 志愿者 | `#小程序://照面/yRFFvALkMysukri` | 39 / 41 |
 | yellow | yellow | 志愿者 | `#小程序://照面/uzX1sIcMCwKMJ7D` | 39 |
 | 跳水海岛 | 海岛 | 志愿者 | `#小程序://照面/Tnx8SxOnUIOd59c` | 40 / 41 |

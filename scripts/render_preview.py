@@ -239,9 +239,15 @@ class Renderer:
             self.warnings.append("导读正文没有「鹅同学」，无法设置圈子名片链接")
         parts.append("</section>")
         if editor:
+            person = self.vol_index.get(norm(editor))
+            if person:
+                editor_html = "编辑：" + self.person_html(person, editor)
+            else:
+                self.warnings.append(f"编辑未匹配到名片：{editor}")
+                editor_html = "编辑：" + html.escape(editor)
             parts.append(
                 f'<p style="margin:8px 10px 38px;text-align:right;color:#9A9CA1;font-family:{SANS_FONT};font-size:12px;line-height:1.6;letter-spacing:0.3px;">'
-                f'<span leaf="">编辑：{html.escape(editor)}</span></p>'
+                f'<span leaf="">{editor_html}</span></p>'
             )
         else:
             self.warnings.append("导语缺少编辑姓名，请补充 editor 或 --editor")

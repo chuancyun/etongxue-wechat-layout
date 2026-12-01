@@ -62,7 +62,7 @@ SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/etongxue-wechat-layout}"
 
      脚本会保留已有 `aliases` 和手动补充项，并同步生成 `references/volunteers.md`。
 
-   名单里的「文字编辑 / 编辑」角色会自动写入导语卡片的 `editor` 字段，显示在右下角为 `编辑：姓名`；模型顶层也可以用 `editor` 或 `author` 兜底。稿子里没有编辑姓名时不要猜，交付前请用户补充。
+   名单里的「文字编辑 / 编辑」角色会自动写入导语卡片的 `editor` 字段，显示在卡片下方右侧为 `编辑：姓名`；模型顶层也可以用 `editor` 或 `author` 兜底。稿子里没有编辑姓名时不要猜，交付前请用户补充。
 
 5. **查错别字。** 先跑规则检查，再做一次通读：
 
@@ -101,7 +101,7 @@ SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/etongxue-wechat-layout}"
 - **正文第一个可见内容必须是头图。** 不要在头图前放标题、期数、空段落或大间距；头图 wrapper 的上边距必须是 `0`。
 - 头图宽度默认 `554px`，按 `data-ratio` 计算高度；正文配图同样默认 `554px`，居中，图注 12px 灰色。
 - 不在正文里重复公众号标题字段；标题、作者由公众号编辑器自身承载。
-- 导语卡片右下角固定显示 `编辑：姓名`（右对齐、12px、`#9A9CA1`）；姓名取 intro 的 `editor`，再回退到模型 `editor` / `author`，未知时提醒用户补充，不要编造。
+- 导语署名固定放在灰底卡片外面、卡片下方右侧，显示 `编辑：姓名`（右对齐、12px、`#9A9CA1`）；姓名取 intro 的 `editor`，再回退到模型 `editor` / `author`，未知时提醒用户补充，不要编造。
 - 正文使用内联样式，不依赖外部 CSS；预览页的 CSS 只用于展示和兜底图片宽度。
 - 所有 `<img>` 必须有非空 `src`。预览页 CSS 必须包含 `#article img{max-width:100%!important;height:auto!important;}`，防止固定像素宽度在窄屏溢出。
 - 复制按钮只复制 `#article` 内的文章 HTML，不复制预览栏、手机外框或 CSS。

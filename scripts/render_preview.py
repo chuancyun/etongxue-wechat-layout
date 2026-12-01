@@ -161,8 +161,9 @@ class Renderer:
         else:
             label_html = self.inline(label)
         paragraphs = block.get("paragraphs") or []
+        card_margin = "18px 8px 0" if editor else "18px 8px 38px"
         parts = [
-            '<section style="margin:18px 8px 38px;padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">',
+            f'<section style="margin:{card_margin};padding:13px 16px 14px;background:#F2F4F8;border-left:3px solid #C8CBD1;border-radius:0 6px 6px 0;">',
             f'<p style="margin:0 0 6px;color:#363A42;font-family:{SANS_FONT};font-size:15px;line-height:1.7;">'
             f'<strong><span leaf="">{label_html}</span></strong></p>',
         ]
@@ -171,14 +172,14 @@ class Renderer:
                 f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:13px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
+        parts.append("</section>")
         if editor:
             parts.append(
-                f'<p style="margin:9px 0 0;text-align:right;color:#9A9CA1;font-family:{SANS_FONT};font-size:12px;line-height:1.6;letter-spacing:0.3px;">'
+                f'<p style="margin:8px 10px 38px;text-align:right;color:#9A9CA1;font-family:{SANS_FONT};font-size:12px;line-height:1.6;letter-spacing:0.3px;">'
                 f'<span leaf="">编辑：{html.escape(editor)}</span></p>'
             )
         else:
             self.warnings.append("导语缺少编辑姓名，请补充 editor 或 --editor")
-        parts.append("</section>")
         return "".join(parts)
 
     def chapter(self, block):

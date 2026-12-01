@@ -42,11 +42,15 @@
   <p style="margin:6px 0 0;color:#686965;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:13px;line-height:1.75;">
     <span leaf="">嘉宾简介：……</span>
   </p>
+  <p style="margin:9px 0 0;text-align:right;color:#9A9CA1;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:12px;line-height:1.6;letter-spacing:0.3px;">
+    <span leaf="">编辑：Ruby</span>
+  </p>
 </section>
 ```
 
 - 卡片样式沿用问题卡片：浅色底 `#F2F4F8`、左侧 3px 竖线、右侧 6px 圆角、内边距 `13px 16px 14px`。
 - 色调保持嘉宾简介原有的灰色：竖线 `#C8CBD1`，首行 `#363A42` 加粗 15px，正文 `#686965` 13px；不要换成问题卡片的蓝色。
+- 导语卡片右下角固定显示 `编辑：姓名`，右对齐、12px、`#9A9CA1`，不参与名录名片链接。姓名取 intro 的 `editor`，其次取模型的 `editor` / `author`；没有姓名时不要留空占位，提醒用户补充。
 
 ## 章节页（可选）
 

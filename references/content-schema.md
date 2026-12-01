@@ -37,6 +37,7 @@
 {
   "type": "intro",
   "label": "鹅同学 Talk 第 43 期：郑元涵 Jonathan",
+  "editor": "Ruby",
   "link": {
     "name": "郑元涵 Jonathan",
     "applink": "#小程序://照面/WLcbraqrWKkBtTk",
@@ -54,6 +55,8 @@
 默认标签格式为 `鹅同学 Talk 第 {期数} 期：{嘉宾姓名}`。姓名中的中英文按中文在前、英文在后排列，例如 `Jonathan（郑元涵）` 会输出为 `郑元涵 Jonathan`。
 
 `link` 可选；给了就会把 `label` 里的同名文本替换成小程序名片链接。`path` 可省略，只有 applink 也能用。嘉宾在 `assets/volunteers.json` 里时也可以省略，渲染器会自动匹配。
+
+`editor` 是导语卡片右下角的编辑署名，渲染为 `编辑：Ruby`。不写时依次回退到模型顶层的 `editor`、`author`；稿子里完全没有编辑姓名时，交付前必须请用户补充，不要编造。
 
 ### chapter（可选）
 

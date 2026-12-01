@@ -150,6 +150,7 @@ class Renderer:
     def intro(self, block):
         label = block.get("label") or ""
         link = block.get("link") or {}
+        editor = (block.get("editor") or self.model.get("editor") or self.model.get("author") or "").strip()
         if link.get("name") and link["name"] in label:
             before, after = label.split(link["name"], 1)
             label_html = (
@@ -170,6 +171,13 @@ class Renderer:
                 f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:13px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
+        if editor:
+            parts.append(
+                f'<p style="margin:9px 0 0;text-align:right;color:#9A9CA1;font-family:{SANS_FONT};font-size:12px;line-height:1.6;letter-spacing:0.3px;">'
+                f'<span leaf="">编辑：{html.escape(editor)}</span></p>'
+            )
+        else:
+            self.warnings.append("导语缺少编辑姓名，请补充 editor 或 --editor")
         parts.append("</section>")
         return "".join(parts)
 
@@ -410,14 +418,19 @@ def main():
     parser.add_argument("--title", help="override preview title")
     parser.add_argument("--issue", help="override issue number")
     parser.add_argument("--author", help="override author")
+    parser.add_argument("--editor", help="override editor name")
     parser.add_argument("--json-out", help="also write the model JSON")
     args = parser.parse_args()
 
     model = load_model(args.input)
-    for key in ("title", "issue", "author"):
+    for key in ("title", "issue", "author", "editor"):
         value = getattr(args, key)
         if value:
             model[key] = value
+    if args.editor:
+        for block in Renderer(model).walk_blocks(model.get("blocks") or []):
+            if block.get("type") == "intro":
+                block["editor"] = args.editor
     if args.json_out:
         Path(args.json_out).write_text(
             json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8"

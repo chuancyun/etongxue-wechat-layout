@@ -337,6 +337,19 @@ def parse_credits(lines, tables):
     return roles
 
 
+def editor_from_roles(roles):
+    for item in roles or []:
+        if "编辑" not in (item.get("role") or ""):
+            continue
+        for name in item.get("names") or []:
+            if isinstance(name, dict):
+                name = name.get("name") or ""
+            name = str(name).strip()
+            if name:
+                return name
+    return ""
+
+
 def build_model(path, assets_dir=None):
     doc = read_document(path, assets_dir)
     paragraphs = doc["paragraphs"]
@@ -540,6 +553,7 @@ def build_model(path, assets_dir=None):
     if pending_question:
         blocks.append(pending_question)
 
+    roles = []
     if in_credits:
         roles = parse_credits(credits_lines, tables)
         blocks.append({"type": "credits", "roles": roles})
@@ -548,9 +562,17 @@ def build_model(path, assets_dir=None):
         if roles:
             blocks.append({"type": "credits", "roles": roles})
 
+    editor = editor_from_roles(roles)
+    if editor:
+        for block in blocks:
+            if block.get("type") == "intro":
+                block["editor"] = editor
+                break
+
     model = {
         "title": doc.get("title") or guest or "鹅同学 Talk",
         "issue": issue,
+        "editor": editor,
         "guest": guest,
         "blocks": blocks,
     }

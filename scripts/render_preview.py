@@ -87,7 +87,7 @@ class Renderer:
             self.warnings.append(f"名片链接为空：{name}")
             return html.escape(name)
         return (
-            f'<a class="weapp_text_link js_weapp_entry" style="" '
+            f'<a class="weapp_text_link js_weapp_entry" style="color:#576B95;text-decoration:none;" '
             f'data-miniprogram-type="text" '
             f'data-miniprogram-appid="{html.escape(appid, quote=True)}" '
             f'data-miniprogram-path="{html.escape(path or person.get("path") or "", quote=True)}" '
@@ -147,12 +147,6 @@ class Renderer:
         if guest_person:
             start = label.find(guest_text)
             spans.append((start, start + len(guest_text), guest_person, guest_text))
-        circle = self.vol_index.get(norm("鹅同学"))
-        if circle:
-            start = label.find("鹅同学")
-            overlaps = any(s < start + 3 and start < e for s, e, *_ in spans)
-            if start >= 0 and not overlaps:
-                spans.append((start, start + 3, circle, "鹅同学"))
         if not spans:
             return self.inline(label)
         spans.sort(key=lambda item: item[0])
@@ -232,11 +226,17 @@ class Renderer:
             f'<p style="margin:0 0 6px;color:#363A42;font-family:{SANS_FONT};font-size:15px;line-height:1.7;">'
             f'<strong><span leaf="">{label_html}</span></strong></p>',
         ]
+        circle_linked = False
         for paragraph in paragraphs:
+            if not circle_linked and "鹅同学" in paragraph:
+                paragraph = paragraph.replace("鹅同学", "{{v:鹅同学}}", 1)
+                circle_linked = True
             parts.append(
                 f'<p style="margin:6px 0 0;color:#686965;font-family:{SANS_FONT};font-size:13px;line-height:1.75;">'
                 f'<span leaf="">{self.inline(paragraph)}</span></p>'
             )
+        if self.vol_index.get(norm("鹅同学")) and not circle_linked:
+            self.warnings.append("导读正文没有「鹅同学」，无法设置圈子名片链接")
         parts.append("</section>")
         if editor:
             parts.append(

@@ -64,7 +64,7 @@ SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/etongxue-wechat-layout}"
 
    名单里的「文字编辑 / 编辑」角色会自动写入导语卡片的 `editor` 字段，显示在卡片下方右侧为 `编辑：姓名`；模型顶层也可以用 `editor` 或 `author` 兜底。稿子里没有编辑姓名时不要猜，交付前请用户补充。
 
-   名片总表里的 `type: 圈子` 条目单独列出（当前为「鹅同学」），不混在志愿者名单里；渲染器会用它给导读标题第一个「鹅同学」做名片链接。
+   名片总表里的 `type: 圈子` 条目单独列出（当前为「鹅同学」），不混在志愿者名单里；渲染器会用它给导读正文第一个「鹅同学」做名片链接。
 
 5. **查错别字。** 先跑规则检查，再做一次通读：
 
@@ -104,11 +104,12 @@ SKILL_DIR="${SKILL_DIR:-$HOME/.agents/skills/etongxue-wechat-layout}"
 - 头图宽度默认 `554px`，按 `data-ratio` 计算高度；正文配图同样默认 `554px`，居中，图注 12px 灰色。
 - 不在正文里重复公众号标题字段；标题、作者由公众号编辑器自身承载。
 - 导语署名固定放在灰底卡片外面、卡片下方右侧，显示 `编辑：姓名`（右对齐、12px、`#9A9CA1`）；姓名取 intro 的 `editor`，再回退到模型 `editor` / `author`，未知时提醒用户补充，不要编造。
-- 导语标题必须做两处名片链接：嘉宾姓名链接到嘉宾名片，第一个「鹅同学」三个字链接到圈子「鹅同学」名片；使用 `assets/volunteers.json` 的 `weapp_text_link` 结构，不用普通外链。
+- 导语标题只链接嘉宾姓名；正文第一个「鹅同学」三个字链接圈子「鹅同学」名片，标题里的「鹅同学」不链。使用 `assets/volunteers.json` 的 `weapp_text_link` 结构，不用普通外链。
 - 正文使用内联样式，不依赖外部 CSS；预览页的 CSS 只用于展示和兜底图片宽度。
 - 所有 `<img>` 必须有非空 `src`。预览页 CSS 必须包含 `#article img{max-width:100%!important;height:auto!important;}`，防止固定像素宽度在窄屏溢出。
 - 复制按钮只复制 `#article` 内的文章 HTML，不复制预览栏、手机外框或 CSS。
 - 志愿者姓名必须是带 `data-miniprogram-appid`、`data-miniprogram-applink`、`data-miniprogram-nickname` 的 `<a class="weapp_text_link js_weapp_entry">`；不要把名片链接做成普通外链。
+- 所有小程序名片链接统一用 `#576B95`、无下划线（预览 CSS 和锚点内联样式都要写）。
 - docx 内嵌图片会转成 data URI 供预览使用；如果粘贴进公众号后图片没有带过去，在编辑器里重新上传原图即可。要完全避免这一步，输入文档里的图片应使用已上传的 `mmbiz.qpic.cn` 地址。
 
 ## 文件
